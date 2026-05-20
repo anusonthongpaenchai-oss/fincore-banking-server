@@ -1,0 +1,103 @@
+basePath: /api
+definitions:
+  response.APIResponse:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/response.ErrorResponse'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  response.ErrorResponse:
+    properties:
+      code:
+        type: string
+      details: {}
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: anusonthongpaenchai@gmail.com
+    name: Anuson Thongpaenchai
+  description: Backend API for FinCore Banking application.
+  termsOfService: http://swagger.io/terms/
+  title: FinCore Banking API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Check if FinCore Banking backend is running
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+      summary: Check API health
+      tags:
+      - Health
+  /health/db:
+    get:
+      description: Check if Neon PostgreSQL connection is working
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+      summary: Check database connection
+      tags:
+      - Health
+  /uploads/image:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload image file to Cloudinary and return secure URL
+      parameters:
+      - description: Image file
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+      summary: Upload image
+      tags:
+      - Upload
+  /v1:
+    get:
+      description: Welcome message for FinCore Banking API v1
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.APIResponse'
+      summary: Welcome API v1
+      tags:
+      - Health
+schemes:
+- http
+swagger: "2.0"

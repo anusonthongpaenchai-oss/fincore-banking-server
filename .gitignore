@@ -1,0 +1,40 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Go build outputs
+bin/
+dist/
+build/
+tmp/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+fincore-banking-server
+
+# Test and coverage artifacts
+coverage/
+coverage.out
+*.coverprofile
+
+# Logs
+*.log
+logs/
+
+# Docker/local runtime artifacts
+.docker/
+docker-compose.override.yml
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

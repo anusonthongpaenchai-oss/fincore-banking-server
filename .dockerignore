@@ -1,0 +1,42 @@
+# VCS
+.git
+.gitignore
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Build outputs and temp files
+bin/
+dist/
+build/
+tmp/
+coverage/
+coverage.out
+*.coverprofile
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+fincore-banking-server
+
+# Logs
+*.log
+logs/
+
+# Docker/local runtime artifacts
+.docker/
+docker-compose.override.yml
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
